@@ -35,6 +35,21 @@ Man kann den Fahrer **nachmachen** (in jedem Feld die häufigste Richtung, „Kl
 was selten vorkommt („Pessimismus“). Welcher Weg besser ist, hängt davon ab, **wer gefahren hat** und **wie viel** er gefahren ist."""
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/nachmachen-oder-belohnung-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Ein Lagerroboter hat nur das Fahrtenbuch eines früheren Fahrers. Er kann den Fahrer nachmachen: in jedem Feld die Richtung, die dieser dort am häufigsten nahm.
+
+Oder er liest auch das Ergebnis jeder Fahrt und ist bei selten Gesehenem vorsichtig. Das nennt man Pessimismus.
+
+Nachmachen genügt, wenn die Mehrheit in jedem Feld richtig ist und jedes Feld oft genug vorkommt. Hat der Fahrer eine feste falsche Angewohnheit, kopiert Nachmachen sie mit. Wer die Ergebnisse liest, kann sie ablegen, wenn die richtige Richtung im Buch steht.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/nachmachen-oder-belohnung-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So ist die Demo aufgebaut", expanded=True):
     st.markdown(
         f"""
@@ -268,6 +283,23 @@ st.markdown(
 )
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/nachmachen-oder-belohnung-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben ist ein Fahrtenbuch: Übergänge aus Feld, Richtung, Belohnung und nächstem Feld. Gesucht ist eine Fahrweise. Verglichen werden Nachmachen (Klonen) und Planen mit Abzug.
+
+| Symbol | Bedeutung |
+|---|---|
+| $n(s,a)$ | Zahl der Übergänge mit Feld $s$ und Richtung $a$ |
+| $\hat r, \hat P$ | Mittel und Häufigkeiten aus den Daten |
+| $c$ | Stärke des Abzugs, hier $c = 3$ |
+| $\hat Q(s,a) = -100$ | Wert nie gesehener Richtungen |
+| gap | 0 = optimal, 1 = so schlecht wie würfeln bei jedem Zug |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/nachmachen-oder-belohnung-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.latex(r"\pi_{\text{klon}}(s)=\arg\max_a n(s,a)")
     st.markdown("$n(s,a)$: Zahl der Übergänge im Fahrtenbuch mit Feld $s$ und Richtung $a$. Gleichstände entscheidet eine feste Zufallspriorität.")
     st.latex(r"\hat Q(s,a)=\hat r(s,a)-\frac{c}{\sqrt{n(s,a)}}+\gamma\sum_{s'}\hat P(s'\mid s,a)\,\max_{b}\hat Q(s',b),\qquad \hat Q(s,a)=\frac{-1}{1-\gamma}\ \text{ für } n(s,a)=0")
